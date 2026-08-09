@@ -17,7 +17,7 @@ A growing collection of practical Agent Skills by **Pongfi**.
 With the Agent Skills CLI after this repository is published:
 
 ```bash
-npx -y skills@latest add <YOUR_GITHUB_USERNAME>/pongfi-skills --skill pongfi-research
+npx -y skills@latest add <s15039733700-cpu>/pongfi-skills --skill pongfi-research
 ```
 
 Or copy the folder directly into your agent's Skills directory:
