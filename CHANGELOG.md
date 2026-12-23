@@ -2,6 +2,15 @@
 
 All notable changes to Pongfi Skills will be documented here.
 
+## [1.1.0] - 2026-12-23
+
+### Added
+- Seven free skills: `voiceover-misread-check`, `topic-multiple-rank`, `post-copy-fit`, `ai-mention-check`, `pongfi-ai-tone-check`, `pongfi-geo-content-check`, `pongfi-viral-script-teardown`, each with its own tests.
+
+### Changed
+- `pongfi-research` 1.1.0: explains where data comes from before starting, works with your own spreadsheets, copy or comments when you have no TikHub key, and handles servers that return no session ID.
+- README rewritten in Chinese, with a table of all skills and a working install command.
+
 ## [1.0.0] - 2026-08-09
 
 ### Added

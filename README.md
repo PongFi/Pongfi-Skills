@@ -1,112 +1,52 @@
 # Pongfi Skills
 
-A growing collection of practical Agent Skills by **Pongfi**.
+Pongfi（抖音「别管了 AI」）自己做视频、帮人看 AI 时用的技能，免费，MIT 许可。
 
-当前首个公开 Skill：**Pongfi Research** —— 一个面向任意赛道、任意公开社交平台的研究 Skill，用真实公开数据完成趋势发现、竞品分析、爆款拆解、评论需求挖掘、内容空白识别与选题生成。
+*Free agent skills by Pongfi for solo creators and small businesses. The skills talk to you in Chinese.*
 
-> This project is independent and is not affiliated with TikHub or any social platform. TikHub is used as an optional/primary public social-data infrastructure provider.
+## 有哪些技能
 
-## Skills
-
-| Skill | ID | Purpose |
+| 技能 | 做什么 | 装好后这样说 |
 |---|---|---|
-| Pongfi Research | `pongfi-research` | Cross-platform, cross-niche social research and content intelligence |
+| [配音念错检查](skills/voiceover-misread-check/) | 原稿和配音字幕逐字对照，列出要重录的句子和改法 | 「帮我看看这段配音哪几句念错了」 |
+| [对标选题倍数榜](skills/topic-multiple-rank/) | 按「这条点赞 ÷ 这个号平时点赞」给同行视频重新排队，找出小号也做爆的题材 | 「这是 5 个同行最近的标题和点赞，哪个选题值得跟」 |
+| [标题简介字数检查](skills/post-copy-fit/) | 一条内容发多个平台时，查哪家超字数，再各改一版装得下的 | 「这条要发抖音、小红书和视频号，看看哪家超字数了」 |
+| [AI 推荐自查](skills/ai-mention-check/) | 写好提问清单，你去问各家 AI 再贴回来，数出你和同行各被提到几次 | 「客户问 AI 的时候会不会推荐我的店」 |
+| [文案 AI 腔检查](skills/pongfi-ai-tone-check/) | 逐句找出一听就像 AI 写的地方，说明原因和改法，只查不改写 | 「帮我看看哪几句一听就是 AI 写的」 |
+| [GEO 内容体检](skills/pongfi-geo-content-check/) | 检查店铺或品牌介绍，AI 常用的信息写了几样、哪几句太虚 | 「这是我们店的介绍，看看 AI 能不能用得上」 |
+| [爆款口播拆解](skills/pongfi-viral-script-teardown/) | 拆出一条爆款口播的开头钩子、分段和节奏 | 「帮我拆一下这条视频为什么能留住人」 |
+| [社媒选题与对标研究](skills/pongfi-research/) | 跨平台查趋势、同行和评论需求，给出有依据的选题。取数用第三方服务 TikHub，要自己的 Key | 「研究一下护肤赛道最近 30 天的选题机会」 |
 
-## Install
+除了「社媒选题与对标研究」，其余 7 个都不联网，不用账号，不用 API Key。
 
-With the Agent Skills CLI after this repository is published:
+## 怎么装
+
+用 Agent Skills 命令行，把最后的名字换成你要的技能文件夹名：
 
 ```bash
-npx -y skills@latest add <s15039733700-cpu>/pongfi-skills --skill pongfi-research
+npx -y skills@latest add PongFi/Pongfi-Skills --skill voiceover-misread-check
 ```
 
-Or copy the folder directly into your agent's Skills directory:
+也可以把 `skills/` 里对应的整个文件夹，复制到你的 AI 工具存放技能的目录。
 
-```text
-skills/pongfi-research/
-```
+## 社媒选题与对标研究要多做一步
 
-## Pongfi Research — What it does
-
-Pongfi Research is designed for **all niches**, not just AI. You can use the same Skill to study beauty, cars, photography, travel, fitness, games, luxury, education, local business, consumer electronics, B2B, creators, products, brands, or any other topic with public social data.
-
-Core workflows:
-
-- niche and sub-niche discovery
-- recent trend scanning
-- competitor / creator discovery
-- account performance auditing
-- viral-post breakdown
-- comment and audience-demand mining
-- content saturation and content-gap detection
-- cross-platform comparison
-- brand / product intelligence
-- evidence-backed content opportunity scoring
-- data-driven content idea generation
-
-## Data access
-
-Pongfi Research can use TikHub's hosted MCP servers. TikHub currently documents dedicated MCP servers for major platforms including Douyin, TikTok, Xiaohongshu, Instagram, YouTube, X/Twitter, Weibo, Bilibili, Reddit, Kuaishou, Zhihu, WeChat, LinkedIn, Threads and others.
-
-Set your key locally:
+自动取数走 TikHub 的 MCP 服务。TikHub 是独立的第三方，单独收费，会收到你的搜索词和链接。Key 只放在自己电脑上，不要传到 GitHub：
 
 ```bash
 export TIKHUB_API_KEY="YOUR_API_KEY"
 ```
 
-Never commit a real API key to GitHub.
+详细用法见 [它自己的说明](skills/pongfi-research/README.md)。本项目和 TikHub、各社交平台都没有关联。
 
-## Quick start
+## 跑测试
 
-```bash
-cd skills/pongfi-research
-python3 scripts/tikhub_mcp.py health
-python3 scripts/tikhub_mcp.py platforms
-python3 scripts/tikhub_mcp.py discover --platform douyin --query "search video keyword"
-```
-
-Example prompt:
-
-```text
-Use pongfi-research.
-Research the skincare niche on Douyin and Xiaohongshu for the last 30 days.
-Find emerging subtopics, strong competitor accounts, unusually high-performing posts,
-repeated audience questions and underserved content opportunities.
-Start with a small sample and show the estimated request volume before scaling up.
-```
-
-## Repository structure
-
-```text
-pongfi-skills/
-├── README.md
-├── LICENSE
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── .gitignore
-├── .github/workflows/test.yml
-└── skills/
-    └── pongfi-research/
-        ├── SKILL.md
-        ├── README.md
-        ├── THIRD_PARTY_NOTICES.md
-        ├── scripts/
-        ├── references/
-        ├── templates/
-        └── tests/
-```
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
-## Publish your fork/account copy
-
-If you have GitHub CLI authenticated locally, this repository includes a one-command publisher:
+只需要 Python 3：
 
 ```bash
-bash scripts/publish_to_github.sh
+for t in skills/*/tests; do python3 -m unittest discover -s "$t" -t "$t"; done
 ```
 
-It creates/updates `pongfi-skills`, pushes the `v1.0.0` tag and creates the GitHub release.
+## 许可
+
+MIT，见 [LICENSE](LICENSE)。用的时候请保留版权声明。

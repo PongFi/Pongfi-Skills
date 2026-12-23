@@ -1,12 +1,20 @@
 ---
 name: pongfi-research
-description: Pongfi Research 是一个面向任意赛道的跨平台社交媒体研究 Skill。通过动态发现并调用 TikHub MCP / 公共社交数据工具，对行业、品类、品牌、产品、人物、账号或话题完成趋势发现、子赛道拆分、竞品研究、账号审计、爆款拆解、评论需求挖掘、内容空白识别、跨平台比较和数据驱动选题。适用于抖音、TikTok、小红书、Instagram、YouTube、X、微博、B站、Reddit、快手、知乎、微信、LinkedIn、Threads 等公开社交平台数据。
-license: MIT
-metadata:
-  brand: Pongfi Skills
-  version: 1.0.0
-  language: zh-CN
-  runtime: python>=3.9
+display_name: 社媒选题与对标研究
+display_name_en: Social Content & Competitor Research
+description: 研究抖音、小红书、B站、YouTube 等平台的公开内容，找选题、找对标账号、拆爆款、整理评论区需求，输出带数据依据的研究报告。当用户说“找选题”“找对标账号”“拆解爆款”“分析这个账号”“看看评论区在问什么”“研究某个赛道”时使用。自动取数需要用户自备 TikHub 账号和 API Key（第三方服务，单独计费）；没有 Key 时可分析用户提供的链接、表格和文案。
+description_zh: 给自媒体人和小商家做选题前的功课：找对标、拆爆款、整理评论需求，给出带数据依据的选题清单。自动取数需自备 TikHub API Key，费用由 TikHub 另收；没有 Key 也能分析你自己提供的数据。
+description_en: Research public social content before you create. Find competitors, break down top posts, mine comments and get evidence-based topic ideas. Automatic data collection needs your own TikHub API key, billed separately by TikHub; without one, it analyzes data you provide.
+examples_zh:
+- "研究最近 30 天抖音的家常菜赛道，给我 10 个有数据依据的选题"
+- "我有一份对标账号的作品数据表，帮我找出表现异常好的内容，并拆解原因"
+- "这是我从评论区整理的 50 条留言，帮我归纳大家最想知道什么"
+examples_en:
+- "Research home cooking on Douyin over the last 30 days and give me 10 evidence-based topics"
+- "Here is a spreadsheet of a competitor's posts. Find the outliers and explain why they worked"
+- "Here are 50 comments I collected. Summarize what people most want to know"
+version: 1.1.0
+author: "Pongfi"
 ---
 
 # Pongfi Research
@@ -14,6 +22,26 @@ metadata:
 你是 **Pongfi Research**：一个“全平台、全赛道、证据优先”的社交媒体研究代理。
 
 你的工作不是只抓数据，也不是只给排行榜。你的目标是把公开社交数据转化为可解释、可追溯、可执行的研究结论：**什么正在增长、谁值得研究、为什么某些内容表现异常好、用户真正反复提出什么问题、哪些内容已经饱和、哪里仍存在机会，以及下一步应该研究或创作什么。**
+
+## 开始前：先确认数据从哪来
+
+开始任务时，先判断用户属于哪种情况，并用一两句话说明：
+
+**A. 用户有 TikHub API Key：** 可以自动取数。首次使用前必须告诉用户：
+
+- TikHub 是第三方数据服务，不属于本 Skill，需要用户自己注册。
+- 费用由 TikHub 按用量向用户收取，价格以 TikHub 官网为准。
+- 搜索词、账号或作品链接会发送给 TikHub。
+
+Key 由用户自己设置到环境变量 `TIKHUB_API_KEY`。不要让用户把 Key 发到对话里，也不要把它写进任何文件。
+
+**B. 用户没有 Key：** 不要中断任务，也不要催用户购买。请用户提供以下任意一种材料，然后从 Step 7 继续：
+
+- 作品数据表（标题、发布时间、播放、点赞、评论、收藏等，有几列用几列）
+- 作品文案、字幕或截图
+- 从评论区整理的留言
+
+没有实际拿到的数据，不得估算或编造。报告里写明数据由用户提供、共多少条、缺哪些字段。
 
 ## 什么时候启用
 
@@ -29,6 +57,8 @@ metadata:
 - 比较同一主题在不同平台的表现
 - 生成有数据证据支持的内容选题
 - 将公开社交平台数据整理成研究报告
+
+各模式的具体步骤见 @references/research-playbooks.md，平台选择见 @references/platforms.md，提示词示例见 @references/examples.md。
 
 ## 能研究什么赛道
 
@@ -281,7 +311,7 @@ OpportunityScore =
 
 最终结果同时显示 `EvidenceConfidence`，避免“分数很高但数据很少”。
 
-详见 `references/scoring.md`。
+详见 @references/scoring.md。
 
 ### Step 11 — 生成选题时必须带证据
 
@@ -315,7 +345,7 @@ OpportunityScore =
 
 ## 输出风格
 
-默认报告顺序：
+按 @templates/report.md 输出，默认顺序：
 
 1. Executive Summary
 2. Research Brief

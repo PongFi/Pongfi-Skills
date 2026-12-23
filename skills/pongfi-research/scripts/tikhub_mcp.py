@@ -21,7 +21,7 @@ from typing import Any
 
 DEFAULT_BASE = "https://mcp.tikhub.io"
 PROTOCOL_VERSION = "2024-11-05"
-USER_AGENT = "pongfi-research/1.0.0"
+USER_AGENT = "pongfi-research/1.1.0"
 
 
 class McpError(RuntimeError):
@@ -127,13 +127,14 @@ def initialize(platform: str) -> tuple[str, dict[str, Any]]:
         "params": {
             "protocolVersion": PROTOCOL_VERSION,
             "capabilities": {},
-            "clientInfo": {"name": "pongfi-research", "version": "1.0.0"},
+            "clientInfo": {"name": "pongfi-research", "version": "1.1.0"},
         },
     }
     result, sid = _post_json(url, payload)
-    if not sid:
-        raise McpError("MCP server did not return Mcp-Session-Id")
-    return sid, result
+    if "error" in result:
+        raise McpError(json.dumps(result["error"], ensure_ascii=False))
+    # 服务端现在是无状态的，可能不返回 Mcp-Session-Id（2026-12-12），没有也能继续。
+    return sid or "", result
 
 
 def list_tools(platform: str) -> list[dict[str, Any]]:
