@@ -2,6 +2,11 @@
 
 All notable changes to Pongfi Skills will be documented here.
 
+## [1.2.0] - 2026-12-23
+
+### Added
+- Two free skills: `pongfi-meeting-todo` (meeting notes to to-dos) and `pongfi-contract-scan` (contract red-flag scan), each with its own tests.
+
 ## [1.1.0] - 2026-12-23
 
 ### Added
