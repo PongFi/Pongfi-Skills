@@ -2,6 +2,11 @@
 
 All notable changes to Pongfi Skills will be documented here.
 
+## [1.3.0] - 2026-12-24
+
+### Added
+- One free skill: `pongfi-bill-summary` (one exported payment-app bill, totalled by category), with its own tests.
+
 ## [1.2.0] - 2026-12-23
 
 ### Added
