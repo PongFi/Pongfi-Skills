@@ -9,7 +9,7 @@ All notable changes to Pongfi Skills will be documented here.
 - 首页重写：三步用起来、常见问题、哪些可以哪些要先同意，另加英文版。
 
 ### Added
-- 新技能 `pongfi-voiceover-natural`（AI 配音去机器感），带测试。
+- 新技能 `pongfi-voiceover-natural`（AI 配音去机器感），带测试，附真声、AI 原声、调整后三段对比样音。
 - 每个技能一份使用说明：怎么装、怎么说、例子、做不到的事、资料去了哪、版权。
 - 行为准则、问题模板、提交模板、引用信息、自动测试和仓库检查脚本。
 

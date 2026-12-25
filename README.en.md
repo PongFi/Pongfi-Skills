@@ -23,6 +23,12 @@ Twelve agent skills by Pongfi for people who make videos or run a small project 
 | [Personal Bill Summary by Category](skills/pongfi-bill-summary/) | Total one exported payment-app bill by category. |
 | [Social Content & Competitor Research](skills/pongfi-research/) | Research trends, competitors and comments across social platforms. |
 
+## Hear the difference
+
+[![The same passage three ways: my real voice, the raw AI voice, and the AI voice after tuning](docs/voice-demo/cover.jpg)](https://pongfi.pongfi.workers.dev/skills/pongfi-voiceover-natural#listen)
+
+The same passage in my own voice, in a raw AI clone, and after `pongfi-voiceover-natural`. Click to listen on the website.
+
 ## Install
 
 ```bash
@@ -35,7 +41,7 @@ Most skills need only Python 3.9 or newer and work offline. `pongfi-voiceover-na
 
 ## License
 
-Copyright (c) 2026 Pongfi. From 2.0.0 on, everything here is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Keep the author, the repository link and the license when you share a copy or a changed version. The Pongfi name, avatar and comic character are not licensed.
+Copyright (c) 2026 Pongfi. From 2.0.0 on, everything here is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Keep the author, the repository link and the license when you share a copy or a changed version. The Pongfi name, avatar, comic character and voice samples are not licensed.
 
 Versions up to 1.3.0 were released under MIT, and copies obtained under MIT stay under MIT.
 

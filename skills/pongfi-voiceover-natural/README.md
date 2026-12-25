@@ -28,6 +28,20 @@ npx -y skills@latest add PongFi/Pongfi-Skills --skill pongfi-voiceover-natural
 - 带每个词时间的听写文件
 - 本人正常说话的录音 20 秒以上，可以不给
 
+## 先听听差别
+
+同一段话，三种声音。点图可以在网站上直接听：
+
+[![同一段话的三种声音：我的真声、AI 原声、调过以后](../../docs/voice-demo/cover.jpg)](https://pongfi.pongfi.workers.dev/skills/pongfi-voiceover-natural#listen)
+
+| 声音 | 时长 | 前后字的高低差 |
+|---|---|---|
+| [我的真声](../../docs/voice-demo/real.mp3) | 9.4 秒 | 4.7 个半音 |
+| [AI 原声](../../docs/voice-demo/ai.mp3)（AI 生成） | 7.5 秒 | 3.0 个半音 |
+| [调过以后](../../docs/voice-demo/tuned.mp3)（AI 生成） | 9.1 秒 | 3.5 个半音 |
+
+更接近真声，但还没到真声。也有[带波形的对比视频](../../docs/voice-demo/compare.mp4)。样音是 Pongfi 本人的声音，请勿商用，也请勿拿去克隆。
+
 ## 会得到什么
 
 下面是编的例子跑出来的结果。

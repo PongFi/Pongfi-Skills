@@ -131,6 +131,20 @@ class Whole(unittest.TestCase):
         self.assertLess(abs(z).max(), .9)
         self.assertEqual(raw, self.bytes(self.src))
 
+    def test_speed_and_lift(self):
+        size, lift = [], []
+        for speed, up in ((1, 1), (.8, 1), (1, 3)):
+            quiet(v.make, self.src, self.W, {"语速": speed, "起伏": up}, self.out)
+            z = v.load(self.out)
+            size.append(len(z) / SR)
+            f = v.semitones(v.pitch(z)[1])
+            lift.append(np.nanstd(f))
+        self.assertGreater(size[1] / size[0], 1.15)
+        self.assertGreater(lift[2], lift[0] * 1.1)
+        for bad in (0.1, "快", True):
+            with self.assertRaises(v.Stop):
+                v.make(self.src, self.W, {"语速": bad}, self.out)
+
     def test_same_plan_same_file(self):
         P = {"重点": ["重点"], "停顿": {}}
         quiet(v.make, self.src, self.W, P, self.out)

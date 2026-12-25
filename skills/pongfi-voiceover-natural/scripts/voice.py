@@ -14,7 +14,7 @@ import numpy as np
 
 SR = 48000
 SOFT = set("的了是就会也去把给你我们这那到里所以然后吗呢啊嘛吧")
-LIFT = .23      # 前后字的高低多拉开多少
+LIFT = .23      # 前后字的高低多拉开多少，设计里的「起伏」再乘上去
 SHORT = .07     # 没写进设计的短停顿收到这么长（秒）
 EDGE = (2000, 4000, 6000, 8000, 11000, 15000)
 CENTER = (3000, 5000, 7000, 9500, 13000)
@@ -472,10 +472,19 @@ def before(W, t):
     return m, "".join(c for c, _ in W[max(0, m - 2):m])
 
 
+def dial(plan, key, lo, hi):
+    """设计里的倍数，1 是默认"""
+    v = plan.get(key, 1)
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= v <= hi:
+        raise Stop(f"「{key}」要写 {lo} 到 {hi} 之间的数，1 是默认")
+    return float(v)
+
+
 def make(src, W, plan, out, folder=None):
     ref = read_ref(folder)
     if not isinstance(plan, dict):
         raise Stop('设计要写成 {"重点": [], "停顿": {}, "气口": []}')
+    lift, speed = dial(plan, "起伏", 0, 3), dial(plan, "语速", .7, 1.4)
     if os.path.exists(out) and os.path.samefile(src, out):
         raise Stop("输出不能和原文件同名")
     y = load(src)
@@ -509,7 +518,7 @@ def make(src, W, plan, out, folder=None):
     have = np.array([not np.isnan(s[3]) for s in S])
     sv = np.interp(x, mid[have], np.array([s[3] for s in S])[have])
     acc = np.clip(np.interp(x, mid, k), 0, 1)
-    shift = np.clip(LIFT * (sv - slow) + .12 * slow + np.where(sv > slow, 1, .3) * acc * .7, -3.5, 3.5)
+    shift = np.clip(LIFT * lift * (sv - slow) + .12 * slow + np.where(sv > slow, 1, .3) * acc * .7, -3.5, 3.5)
     shift = np.convolve(np.pad(shift, 2, "edge"), np.ones(5) / 5, "valid")
     ends = [before(W, a)[1] for a, _ in g]
     P = plan.get("停顿", {})
@@ -518,7 +527,7 @@ def make(src, W, plan, out, folder=None):
             print(f"没找到停在「{e}」后面的停顿，先用 pauses 看一遍")
     want = [min(2., max(.03, float(P[e]))) if e in P else SHORT if d < .35 else d for e, (_, d) in zip(ends, g)]
     gain = np.interp(np.arange(len(y)) / SR, np.r_[0, mid, n], np.r_[0, np.where(k > 0, 2., np.where(k < 0, -2.2, 0)), 0])
-    rate = np.where(k > 0, 1.3, np.where(k < 0, .93, 1.08))
+    rate = np.where(k > 0, 1.3, np.where(k < 0, .93, 1.08)) / speed
     z, at = resynth((y * 10 ** (gain / 20)).astype("float32"), x, hz, shift, segments(S, g, n, rate, want))
     o = finish(z, ref)
     for e, (a, d), v in zip(ends, g, want):

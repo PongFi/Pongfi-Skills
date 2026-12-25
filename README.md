@@ -4,7 +4,7 @@
 
 [![测试](https://github.com/PongFi/Pongfi-Skills/actions/workflows/test.yml/badge.svg)](https://github.com/PongFi/Pongfi-Skills/actions/workflows/test.yml) [![许可：非商用](https://img.shields.io/badge/许可-请勿商用-d62828)](LICENSE)
 
-[English](README.en.md) · [网站](https://pongfi.pongfi.workers.dev) · [更新记录](CHANGELOG.md)
+**个人网站：[pongfi.pongfi.workers.dev](https://pongfi.pongfi.workers.dev)** · [English](README.en.md) · [更新记录](CHANGELOG.md)
 
 我是 Pongfi，抖音「别管了 AI」。这里是我自己做视频、帮人看 AI 时用的 12 个技能，装进你的 AI 工具，说一句话就能用。
 
@@ -28,6 +28,12 @@
 | [合同避坑速查](skills/pongfi-contract-scan/) | 签字前把合同贴进来，它挑出对你最不利的几处，说清为什么，再给一句可以直接问对方的话。租房、劳动、实习、装修、预付费和小额采购都能看。 | 「这是我要签的租房合同，我是租客，帮我看看有没有坑」 |
 | [个人账单分类汇总](skills/pongfi-bill-summary/) | 把手机支付 App 导出的账单文件发给它，它按吃饭、交通、购物、住房这些类别算出花了多少，再列出最大的几笔。退款会抵掉，转账和红包单独列。 | 「这是我上个月的账单，帮我看看钱都花哪了」 |
 | [社媒选题与对标研究](skills/pongfi-research/) | 跨平台查趋势、同行和评论需求，给出有依据的选题。取数用第三方服务 TikHub，要自己的 Key。 | 「研究一下护肤赛道最近 30 天的选题机会」 |
+
+## 听一段对比
+
+[![同一段话的三种声音：我的真声、AI 原声、调过以后](docs/voice-demo/cover.jpg)](https://pongfi.pongfi.workers.dev/skills/pongfi-voiceover-natural#listen)
+
+点图到网站上直接听。这是[「AI 配音去机器感」](skills/pongfi-voiceover-natural/)调出来的，三段原文件在 [docs/voice-demo](docs/voice-demo/)。
 
 ## 三步用起来
 
@@ -76,7 +82,7 @@ Copyright (c) 2026 Pongfi。从 2.0.0 起，按 [PolyForm Noncommercial 1.0.0](L
 | 改一改自己用，或者免费分享给别人 | 在公司或店里用来做生意 |
 
 - 转发或修改后分享，要留着作者「Pongfi」、本仓库地址和这份许可，也不能换成别的许可。
-- 「Pongfi」「别管了」的名字、头像和漫画形象不在许可范围内，请不要拿去用。
+- 「Pongfi」「别管了」的名字、头像、漫画形象和样音里我的声音不在许可范围内，请不要拿去用。
 - 想商用，写信到 pongfi.ai@gmail.com，说明用哪个技能、用在哪。
 - 1.3.0 和更早的版本当时按 MIT 发布，已经拿到那些版本的人仍按 MIT 使用。
 - 这张表只是帮你看懂，以 [LICENSE](LICENSE) 原文为准。
@@ -84,6 +90,15 @@ Copyright (c) 2026 Pongfi。从 2.0.0 起，按 [PolyForm Noncommercial 1.0.0](L
 > Required Notice: Copyright (c) 2026 Pongfi (https://github.com/PongFi/Pongfi-Skills)
 
 技能里提到的第三方工具和平台，名称和商标归各自的主人。
+
+## 更多内容
+
+| 想看什么 | 去哪 |
+|---|---|
+| 每个技能的真实例子 | [网站的免费工具](https://pongfi.pongfi.workers.dev/free) |
+| 我怎么用 AI 做视频 | [自动视频搭建](https://pongfi.pongfi.workers.dev/video) |
+| 用 AI 写代码做的小游戏 | [网页小游戏](https://pongfi.pongfi.workers.dev/play) |
+| 想聊聊，或者找我合作 | [联系我](https://pongfi.pongfi.workers.dev/contact) |
 
 ## 参与
 
