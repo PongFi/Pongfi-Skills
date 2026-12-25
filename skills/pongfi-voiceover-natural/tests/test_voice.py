@@ -145,6 +145,21 @@ class Whole(unittest.TestCase):
             with self.assertRaises(v.Stop):
                 v.make(self.src, self.W, {"语速": bad}, self.out)
 
+    def test_every_command_runs(self):
+        j = os.path.join(os.path.dirname(self.out), "w.json")
+        v.write_json(j, self.W)
+        r, s = quiet(v.main, ["check", self.src, j])
+        self.assertEqual(r, 0)
+        self.assertRegex(s, r"高低差 [\d.]+ 半音；短字占 \d+%；每秒 [3-7]\.\d 个字")
+        r, s = quiet(v.main, ["pauses", self.src, j])
+        self.assertEqual((r, s.count("停 ")), (0, 2))
+
+    def test_says_what_changed(self):
+        s = quiet(v.make, self.src, self.W, {"重点": ["有"], "语速": .7}, self.out)[1]
+        self.assertIn("「有」出现了 2 次", s)
+        self.assertIn("比原来长了", s)
+        self.assertIn("没有本人录音，没调音色", s)
+
     def test_same_plan_same_file(self):
         P = {"重点": ["重点"], "停顿": {}}
         quiet(v.make, self.src, self.W, P, self.out)

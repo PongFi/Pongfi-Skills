@@ -490,7 +490,9 @@ def make(src, W, plan, out, folder=None):
     y = load(src)
     if W[-1][1] > len(y) / SR + .5:
         raise Stop("字时间比声音还长，是不是拿错了文件")
-    y, g = clean(y, gaps(y))
+    old = dict(gaps(y))
+    y, g = clean(y, list(old.items()))
+    breaths = sum(d - old.get(a, d) > .15 for a, d in g)
     n, W = len(y) / SR, snap(W, g)
     S, x, f, hz = syllables(y, W, g)
     text, where = "", []
@@ -503,6 +505,8 @@ def make(src, W, plan, out, folder=None):
         i = text.find(w) if w else -1
         if i < 0:
             miss.append(w)
+        elif text.count(w) > 1:
+            print(f"「{w}」出现了 {text.count(w)} 次，每次都会说重。只想重一处，就多写几个字")
         while i >= 0:
             k[where[i:i + len(w)]] = 1
             i = text.find(w, i + 1)
@@ -525,6 +529,8 @@ def make(src, W, plan, out, folder=None):
     for e in list(P) + plan.get("气口", []):
         if e not in ends:
             print(f"没找到停在「{e}」后面的停顿，先用 pauses 看一遍")
+        elif ends.count(e) > 1:
+            print(f"停在「{e}」后面的有 {ends.count(e)} 处，会一起改")
     want = [min(2., max(.03, float(P[e]))) if e in P else SHORT if d < .35 else d for e, (_, d) in zip(ends, g)]
     gain = np.interp(np.arange(len(y)) / SR, np.r_[0, mid, n], np.r_[0, np.where(k > 0, 2., np.where(k < 0, -2.2, 0)), 0])
     rate = np.where(k > 0, 1.3, np.where(k < 0, .93, 1.08)) / speed
@@ -543,7 +549,11 @@ def make(src, W, plan, out, folder=None):
             continue
         o[j - len(q):j] += q
     save(out, o * min(1, .84 / abs(o).max()))
-    print(f"做好了：{out}\n{n:.1f} 秒 → {len(o) / SR:.1f} 秒，停顿 {len(g)} 处" + ("" if ref else "。没有本人参考，只调了节奏和轻重，没动音色"))
+    m = len(o) / SR
+    print(f"做好了：{out}\n{n:.1f} 秒 → {m:.1f} 秒，停顿 {len(g)} 处，去掉像吸气的声音 {breaths} 处")
+    if abs(m / n - 1) > .08:
+        print(f"比原来{'长' if m > n else '短'}了 {abs(m / n - 1) * 100:.0f}%。要和原来差不多长，把「语速」改成 {min(1.4, max(.7, speed * m / n)):.2f} 左右")
+    print("响度统一到 -16 LUFS，75 赫兹以下的杂音滤掉了。" + ("音色按本人录音调过" if ref else "没有本人录音，没调音色"))
 
 
 def load_breath(p):
@@ -586,8 +596,9 @@ def main(a):
                 m, e = before(W, t)
                 print(f"{t:7.2f} 秒  停 {d:.2f}  {e}｜{''.join(x for x, _ in W[m:m + 4])}")
         else:
-            d, s = stats(load(a[0]), W)
-            print(f"前后字高低差 {d:.2f} 半音；短字占 {s:.0f}%。\n同一段话的真人录音也这样查一遍，两边一比才知道差多少")
+            y = load(a[0])
+            d, s = stats(y, W)
+            print(f"前后字高低差 {d:.2f} 半音；短字占 {s:.0f}%；每秒 {sum(len(c) for c, _ in W) / (len(y) / SR):.1f} 个字。\n同一段话的真人录音也这样查一遍，两边一比才知道差多少")
     return 0
 
 
