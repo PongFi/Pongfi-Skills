@@ -1,5 +1,6 @@
 ---
 name: pongfi-geo-content-check
+license: PolyForm-Noncommercial-1.0.0
 display_name: GEO 内容体检
 display_name_en: GEO Content Check
 description: 帮小老板和做品牌的人体检一篇自家的介绍（官网关于页、大众点评或美团的商家介绍、小红书笔记、公众号文章），看它好不好被豆包、千问、DeepSeek、元宝这类 AI 摘出来引用：AI 回答“哪家好”时常用的八样信息写了几样、哪些句子太虚摘不出来，再给最该先改的三条。当用户说“帮我看看这篇介绍 AI 能不能用”“我的店铺介绍怎么写 AI 才会引用”“给我的官网文案做个 GEO 体检”“这段小红书介绍缺什么”时使用。只体检不整篇改写，不联网，不替用户去问 AI，也不保证被推荐。

@@ -2,6 +2,17 @@
 
 All notable changes to Pongfi Skills will be documented here.
 
+## [2.0.0] - 2026-12-25
+
+### Changed
+- 许可从 MIT 换成 PolyForm Noncommercial 1.0.0：个人学习和非商业使用免费，请勿商用。1.3.0 和更早的版本仍按 MIT。
+- 首页重写：三步用起来、常见问题、哪些可以哪些要先同意，另加英文版。
+
+### Added
+- 新技能 `pongfi-voiceover-natural`（AI 配音去机器感），带测试。
+- 每个技能一份使用说明：怎么装、怎么说、例子、做不到的事、资料去了哪、版权。
+- 行为准则、问题模板、提交模板、引用信息、自动测试和仓库检查脚本。
+
 ## [1.3.0] - 2026-12-24
 
 ### Added

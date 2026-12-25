@@ -1,5 +1,6 @@
 ---
 name: ai-mention-check
+license: PolyForm-Noncommercial-1.0.0
 display_name: AI 推荐自查
 display_name_en: AI Mention Check
 description: 帮小老板和做品牌的人查一查：客户去问豆包、千问、DeepSeek、元宝、ChatGPT 这类 AI 的时候，AI 有没有提到自己的店或牌子、排在第几、同行被提到几次、AI 参考了哪些来源。先帮用户写一份提问清单和记录表，用户把 AI 的回答原文贴回来后统计，再给一页“现在在哪、差在哪、先做什么”的报告。当用户说“AI 会不会推荐我的店”“为什么 AI 只推荐那几个牌子”“帮我查查我的品牌在 AI 里的情况”“帮我做个 GEO 自查”“我把豆包的回答贴给你，帮我数数提到了谁”时使用。不替用户去问 AI，不联网，不代发内容，也不保证被推荐。

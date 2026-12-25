@@ -1,5 +1,6 @@
 ---
 name: pongfi-meeting-todo
+license: PolyForm-Noncommercial-1.0.0
 display_name: 会议记录转待办
 display_name_en: Meeting To-Do Extractor
 description: "从中文会议记录（手打笔记、语音转文字、聊天群记录）里提取待办清单：谁、做什么、哪天之前；没人认领、没有截止日期、说得含糊（尽快、下周看看）的单独列出来提醒追问。当用户说「帮我从会议记录里理出待办」「这个会谁要干什么」「群里聊了半天，帮我列一下任务」「提取 action items」时使用。只提取待办，不写完整纪要，不处理录音文件，不联网，不替用户猜人名和日期。"

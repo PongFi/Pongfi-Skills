@@ -1,0 +1,18 @@
+name: 想要一个功能
+description: 新技能，或者想让现在的技能多做一点
+title: "[想法] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: pain
+    attributes:
+      label: 你现在哪件事做起来麻烦
+      placeholder: 每次……都要……
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 你希望 AI 最后给你什么
+    validations:
+      required: true

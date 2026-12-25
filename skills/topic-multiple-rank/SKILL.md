@@ -1,5 +1,6 @@
 ---
 name: topic-multiple-rank
+license: PolyForm-Noncommercial-1.0.0
 display_name: 对标选题倍数榜
 display_name_en: Topic Multiple Rank
 description: 把几个同行账号最近的视频标题和点赞数，按“这条的点赞 ÷ 这个账号平时的点赞”算成倍数重新排队，找出真正超常发挥的题材，告诉用户下一条先做哪个。当用户说“帮我看看同行哪条值得跟”“对标账号的爆款怎么挑”“这几个号最近什么题材火”“点赞高的是不是就该学”“帮我排一下选题”并给出或愿意整理视频标题和点赞数据时使用。不联网抓数据，不写稿，也不分析自己账号的复盘。

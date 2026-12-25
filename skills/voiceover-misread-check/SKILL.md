@@ -1,5 +1,6 @@
 ---
 name: voiceover-misread-check
+license: PolyForm-Noncommercial-1.0.0
 display_name: 配音念错检查
 display_name_en: Voiceover Misread Check
 description: 把配音或口播录音的听写文字和原稿逐字对照，找出漏念、多念、念成别的字的地方，告诉用户哪几句要重录、怎么改稿能不再念错。当用户说“帮我对一下配音”“AI 配音有没有念错”“检查录音和稿子对不对得上”“字幕有没有错字”“这句 AI 老是念错怎么办”时使用。不生成配音，不剪辑，也不负责写稿。

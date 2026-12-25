@@ -1,0 +1,46 @@
+name: 用着不对
+description: 报错、结果不对、说明看不懂
+title: "[问题] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: 发之前先把名字、电话、账号这类信息删掉。这里所有人都能看到。
+  - type: dropdown
+    id: skill
+    attributes:
+      label: 哪个技能
+      options:
+        - 配音念错检查
+        - AI 配音去机器感
+        - 对标选题倍数榜
+        - 标题简介字数检查
+        - AI 推荐自查
+        - 文案 AI 腔检查
+        - GEO 内容体检
+        - 爆款口播拆解
+        - 会议记录转待办
+        - 合同避坑速查
+        - 个人账单分类汇总
+        - 社媒选题与对标研究
+        - 装不上，或者说不清是哪个
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 你说了什么，它给了什么
+      placeholder: 我说……，它回了……
+    validations:
+      required: true
+  - type: textarea
+    id: want
+    attributes:
+      label: 你觉得应该是什么样
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 用的是哪个 AI 工具、什么电脑
+      placeholder: 比如 Claude Code，Mac

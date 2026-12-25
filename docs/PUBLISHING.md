@@ -1,46 +1,14 @@
-# Publishing checklist
+# 发新版前的清单
 
-Recommended repository name: `pongfi-skills`
-
-## One-time GitHub publication
-
-```bash
-git init -b main
-git add .
-git commit -m "Release Pongfi Research v1.0.0"
-git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/pongfi-skills.git
-git push -u origin main
-```
-
-Then create release `v1.0.0` on GitHub.
-
-## Verify installation
+1. 新技能的文件夹里有 `SKILL.md`、`README.md`、`tests/`，头部写了 `license`。
+2. 两份首页（`README.md`、`README.en.md`）的表格加上它，技能总数改对。
+3. `CHANGELOG.md` 写明变化，`CITATION.cff` 的版本号和日期跟着改。
+4. 跑检查和测试，都通过：
 
 ```bash
-npx -y skills@latest add <YOUR_GITHUB_USERNAME>/pongfi-skills --skill pongfi-research
+python3 scripts/check_repo.py
 ```
 
-## Before publishing
+5. 推送后等 GitHub 上的自动测试变绿，再建 Release。
 
-- Confirm `.env` and real tokens are absent.
-- Run `python -m unittest discover -s skills/pongfi-research/tests -v`.
-- Verify README and SKILL frontmatter.
-- Confirm MIT license and third-party notice.
-
-## One-command publisher (recommended)
-
-If GitHub CLI is installed and authenticated:
-
-```bash
-bash scripts/publish_to_github.sh
-```
-
-The script will:
-
-- detect the authenticated GitHub username
-- create a public `pongfi-skills` repository if missing
-- push `main` and all tags
-- add repository topics
-- create GitHub Release `v1.0.0` from `RELEASE_NOTES_v1.0.0.md`
-
-It never asks you to paste a GitHub token into the repository.
+`scripts/publish_to_github.sh` 是 2026 年 8 月第一次建仓库时用的，以后更新不用它。

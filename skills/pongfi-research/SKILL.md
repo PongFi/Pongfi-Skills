@@ -1,5 +1,6 @@
 ---
 name: pongfi-research
+license: PolyForm-Noncommercial-1.0.0
 display_name: 社媒选题与对标研究
 display_name_en: Social Content & Competitor Research
 description: 研究抖音、小红书、B站、YouTube 等平台的公开内容，找选题、找对标账号、拆爆款、整理评论区需求，输出带数据依据的研究报告。当用户说“找选题”“找对标账号”“拆解爆款”“分析这个账号”“看看评论区在问什么”“研究某个赛道”时使用。自动取数需要用户自备 TikHub 账号和 API Key（第三方服务，单独计费）；没有 Key 时可分析用户提供的链接、表格和文案。

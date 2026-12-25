@@ -1,0 +1,77 @@
+# 文案 AI 腔检查
+
+贴一段口播稿、公众号或小红书文案，它逐句找出一听就像 AI 写的地方，说清楚为什么像、怎么改。
+
+*Find sentences in Chinese copy that sound machine-written. The skill talks to you in Chinese.*
+
+**适合谁：** 用 AI 写稿，怕读起来像机器的人。
+
+## 怎么装
+
+```bash
+npx -y skills@latest add PongFi/Pongfi-Skills --skill pongfi-ai-tone-check
+```
+
+不用命令行也行：把 `pongfi-ai-tone-check` 这个文件夹整个复制到你的 AI 工具存放技能的目录。
+
+## 怎么用
+
+装好后，直接对 AI 说：
+
+> 这是我让 AI 写的口播稿，帮我看看哪几句一听就是 AI 写的
+
+它会向你要这些东西：
+
+- 一段中文稿子：口播、公众号或小红书都行
+
+## 会得到什么
+
+下面是编的例子跑出来的结果。
+
+你给它：
+
+```text
+在当今这个快速发展的时代，AI 正在深刻改变我们的生活。它不仅是一个工具，更是一种全新的思维方式。让我们一起拥抱变化，开启无限可能。
+```
+
+它告诉你：
+
+| 位置 | 结果 | 说明 |
+|---|---|---|
+| 第 1 句 | 「在当今这个快速发展的时代」 | 空架子开头，删掉直接说事 |
+| 第 2 句 | 「不仅是一个工具，更是」 | 对仗句式，直接说后半句 |
+| 第 3 句 | 「无限可能」 | 空泛，换成一个数 |
+
+每处都会说为什么像、往哪改。
+
+## 要准备什么环境
+
+- Python 3.9 或更新。只用自带的库，不用另外装东西。
+
+不联网，不用账号，也不用 API Key。脚本也能自己跑：
+
+```bash
+python3 scripts/scan.py 稿子.txt
+```
+
+## 做不到的事
+
+只查不改写。它按常见写法数，不是 AI 检测，也不代表平台怎么判。
+
+## 你的资料去了哪
+
+脚本只在你的电脑上读文件，不上传。不过你发给 AI 的内容，会按你所用 AI 工具自己的规则处理，私密资料先打码再发。
+
+## 跑测试
+
+```bash
+python3 -m unittest discover -s tests -t tests
+```
+
+## 版权和使用范围
+
+Copyright (c) 2026 Pongfi。**免费给个人学习和非商业使用，请勿商用。** 转发或修改后分享，要保留作者、出处和这份许可。想用在生意里，先写信到 pongfi.ai@gmail.com 拿到书面同意。
+
+完整条款：[PolyForm Noncommercial 1.0.0](https://github.com/PongFi/Pongfi-Skills/blob/main/LICENSE)
+
+> Required Notice: Copyright (c) 2026 Pongfi (https://github.com/PongFi/Pongfi-Skills)

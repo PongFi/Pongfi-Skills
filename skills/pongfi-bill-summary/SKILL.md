@@ -1,5 +1,6 @@
 ---
 name: pongfi-bill-summary
+license: PolyForm-Noncommercial-1.0.0
 display_name: 个人账单分类汇总
 display_name_en: Personal Bill Summary by Category
 description: 读一份从手机支付 App 导出的个人账单（csv 或 xlsx，支持微信和支付宝的导出格式），按吃饭、交通、购物、住房、娱乐等类别汇总这段时间的支出，列出花得最多的几类和几笔大额；退款会抵掉，转账红包和“不计收支”单独列出、不算进消费。当用户说「帮我看看这个月钱花哪了」「汇总一下我的微信账单」「支付宝账单按类别算一下」「上个月吃饭花了多少」并给出账单文件时使用。一次只处理一份账单，不合并多份、不处理银行账单、不做预算和月度对比、不给理财建议，不联网。
