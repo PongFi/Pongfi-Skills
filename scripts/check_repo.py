@@ -27,6 +27,7 @@ def text(p):
 
 files = [ROOT / f for f in subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True,
                                          text=True, encoding="utf-8", check=True).stdout.splitlines() if (ROOT / f).is_file()]
+real = [f.resolve() for f in files]   # 只认会传上去的文件，空文件夹不算
 for f in NEED:
     no((ROOT / f).is_file(), f"缺文件：{f}")
 no(text("LICENSE").startswith(NOTICE) and "# PolyForm Noncommercial License 1.0.0" in text("LICENSE"), "LICENSE 不对")
@@ -59,7 +60,8 @@ for p in files:
             no(m in ALLOW, f"{rel}：像是私人信息（{m[:6]}…）")
     if p.suffix == ".md":
         for link in re.findall(r"\]\((?!https?:|mailto:|#)([^)\s#]+)", re.sub(r"```.*?```", "", t, flags=re.S)):
-            no((p.parent / link).exists(), f"{rel}：链接打不开 {link}")
+            q = (p.parent / link).resolve()
+            no(any(f == q or q in f.parents for f in real), f"{rel}：链接打不开 {link}")
         no(t.count("```") % 2 == 0, f"{rel}：代码块没有收尾")
     if p.suffix == ".py":
         try:

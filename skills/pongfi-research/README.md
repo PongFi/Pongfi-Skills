@@ -53,7 +53,7 @@ python3 scripts/tikhub_mcp.py health
 - 评论里反复出现的问题、顾虑和想看的东西。
 - 选题清单，每一条写明依据和把握有多大。查到的和推测的分开写。
 
-报告的格式见 [templates/report.md](templates/report.md)，更多说法见 [examples](examples/)。
+报告的格式见 [templates/report.md](templates/report.md)。
 
 ## 自己跑脚本
 
