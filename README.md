@@ -37,7 +37,7 @@
 npx -y skills@latest add PongFi/Pongfi-Skills --skill voiceover-misread-check
 ```
 
-需要先装 [Node.js](https://nodejs.org)。不想用命令行，就点页面上的 Code，再点 Download ZIP，把 `skills` 里对应的文件夹整个复制到你的 AI 工具存放技能的目录。
+需要先装 [Node.js](https://nodejs.org) 22.20 或更新。不想用命令行，就点页面上的 Code，再点 Download ZIP，把 `skills` 里对应的文件夹整个复制到你的 AI 工具存放技能的目录。
 
 **2. 说。** 打开 AI 工具，照表格最后一列那样说一句，把材料贴给它。
 
@@ -56,6 +56,8 @@ TikHub 是独立的第三方，会收到你的搜索词和链接。Key 只放在
 ## 常见问题
 
 **装好了，AI 没反应？** 重开一次对话，再直接说技能的名字，比如「用配音念错检查看一下这段」。还不行，就确认文件夹里有 `SKILL.md`。
+
+**最后报 `Map.groupBy is not a function`？** Node.js 版本太低，升到 22.20 或更新，再装一次。
 
 **提示找不到 python3？** 到 [python.org](https://www.python.org/downloads/) 装一个，再试一次。
 

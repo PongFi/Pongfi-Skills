@@ -29,7 +29,7 @@ Twelve agent skills by Pongfi for people who make videos or run a small project 
 npx -y skills@latest add PongFi/Pongfi-Skills --skill voiceover-misread-check
 ```
 
-Replace the last word with the folder name of the skill you want. You can also copy a folder from `skills/` into the place where your AI tool keeps its skills.
+You need [Node.js](https://nodejs.org) 22.20 or newer. Replace the last word with the folder name of the skill you want. You can also copy a folder from `skills/` into the place where your AI tool keeps its skills.
 
 Most skills need only Python 3.9 or newer and work offline. `pongfi-voiceover-natural` also needs `numpy`, `ffmpeg` and a transcription tool. `pongfi-research` uses TikHub, an independent paid service, with your own API key.
 

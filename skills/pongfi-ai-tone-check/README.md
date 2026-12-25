@@ -12,6 +12,8 @@
 npx -y skills@latest add PongFi/Pongfi-Skills --skill pongfi-ai-tone-check
 ```
 
+要先装 [Node.js](https://nodejs.org) 22.20 或更新，版本太低会在最后报「安装失败」。
+
 不用命令行也行：把 `pongfi-ai-tone-check` 这个文件夹整个复制到你的 AI 工具存放技能的目录。
 
 ## 怎么用
