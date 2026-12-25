@@ -33,7 +33,7 @@
 
 [![同一段话的三种声音：我的真声、AI 原声、调过以后](docs/voice-demo/cover.jpg)](https://pongfi.pongfi.workers.dev/skills/pongfi-voiceover-natural#listen)
 
-点图到网站上直接听。这是[「AI 配音去机器感」](skills/pongfi-voiceover-natural/)调出来的，三段原文件在 [docs/voice-demo](docs/voice-demo/)。
+GitHub 页面里放不了播放器，点图到网站上直接听，或者看[带波形的对比视频](https://pongfi.pongfi.workers.dev/free/voice/compare.mp4)。这是[「AI 配音去机器感」](skills/pongfi-voiceover-natural/)调出来的，三段原文件在 [docs/voice-demo](docs/voice-demo/)。
 
 ## 三步用起来
 
